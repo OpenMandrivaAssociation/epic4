@@ -21,6 +21,7 @@ Obsoletes:      epic-help < %{help_version}
 Provides:       epic-help = %{help_version}
 Requires(post): desktop-file-utils
 Requires(postun): desktop-file-utils
+BuildRequires:	make
 BuildRequires:  desktop-file-utils
 BuildRequires:  ncurses-devel
 BuildRequires:  openssl-devel
