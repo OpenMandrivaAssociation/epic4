@@ -139,7 +139,7 @@ find %buildroot -size 0 |xargs rm -f
 - 2.6
 - Import epic4
 
-* Wed Sep 06 2006 Nicolas Lécureuil <neoclust@mandriva.org> 2.2-3mdv2007.0
+* Wed Sep 06 2006 Nicolas LÃ©cureuil <neoclust@mandriva.org> 2.2-3mdv2007.0
 - XDG
 
 * Mon Jan 09 2006 Marcel Pol <mpol@mandriva.org> 2.2-2mdk
