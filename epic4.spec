@@ -25,7 +25,7 @@ Requires(postun): desktop-file-utils
 BuildRequires:	make
 BuildRequires:  desktop-file-utils
 BuildRequires:  ncurses-devel
-BuildRequires:  openssl-devel
+BuildRequires:  pkgconfig(openssl)
 BuildRequires:  tcl-devel
 BuildRequires:  perl-devel
 
