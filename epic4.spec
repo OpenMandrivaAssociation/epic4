@@ -41,6 +41,8 @@ so that the user can ``chat'' with others.
 %{__rm} -r `%{_bindir}/find -type d -name CVS`
 
 %build
+# This autoconf 2.13 probe is still K&R. Clang 23 rejects implicit int.
+%global optflags %{optflags} -Wno-error=implicit-int
 %{configure2_5x} --with-ipv6 \
                  --with-perl \
                  --with-ssl \
