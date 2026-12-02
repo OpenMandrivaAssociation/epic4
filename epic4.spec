@@ -2,7 +2,7 @@
 
 Name:           epic4
 Version:        2.10.1
-Release:        2
+Release:        3
 Summary:        (E)nhanced (P)rogrammable (I)RC-II (C)lient
 Group:          Networking/IRC
 License:        BSD
@@ -13,6 +13,7 @@ Source2:        epic.wmconfig
 Source3:        ircII.servers
 # Don't include term.h, it conflicts with termcap.h - AdamW 2008/12
 Patch0:		epic4-2.10-include.patch
+Patch1:		epic4-2.10.1-openssl4.patch
 Obsoletes:      ircii-EPIC4 < %{version}-%{release}
 Provides:       ircii-EPIC4 = %{version}-%{release}
 Obsoletes:      epic < %{version}-%{release}
@@ -35,7 +36,8 @@ so that the user can ``chat'' with others.
 
 %prep 
 %setup -q -a 1 -T -b 0
-%patch0 -p1 -b .include
+%patch 0 -p1 -b .include
+%patch 1 -p1
 %{__rm} -r `%{_bindir}/find -type d -name CVS`
 
 %build
