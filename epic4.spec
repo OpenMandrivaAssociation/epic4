@@ -38,11 +38,16 @@ so that the user can ``chat'' with others.
 %setup -q -a 1 -T -b 0
 %patch 0 -p1 -b .include
 %patch 1 -p1
+# init_signals() is defined in ircsig.c and called from irc.c with no
+# prototype. C23 rejects that.
+sed -i '/sigfunc \*my_signal (int, sigfunc \*);/a sigfunc *init_signals (void);' include/irc_std.h
 %{__rm} -r `%{_bindir}/find -type d -name CVS`
 
 %build
 # This autoconf 2.13 probe is still K&R. Clang 23 rejects implicit int.
-%global optflags %{optflags} -Wno-error=implicit-int
+# glibc's sockaddr_storage is "struct __attribute_struct_may_alias__ ...",
+# which the same probe does not recognize, so the fallback redefines it.
+%global optflags %{optflags} -Wno-error=implicit-int -DHAVE_STRUCT_SOCKADDR_STORAGE
 %{configure2_5x} --with-ipv6 \
                  --with-perl \
                  --with-ssl \
