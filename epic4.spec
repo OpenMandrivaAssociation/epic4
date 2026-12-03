@@ -41,6 +41,8 @@ so that the user can ``chat'' with others.
 # init_signals() is defined in ircsig.c and called from irc.c with no
 # prototype. C23 rejects that.
 sed -i '/sigfunc \*my_signal (int, sigfunc \*);/a sigfunc *init_signals (void);' include/irc_std.h
+# Tentative definition in the header. -fno-common gives every object a copy.
+sed -i 's/^\(volatile int[[:space:]]*signals_caught\[NSIG\];\)/extern \1/' include/irc.h
 %{__rm} -r `%{_bindir}/find -type d -name CVS`
 
 %build
